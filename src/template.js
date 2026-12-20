@@ -9,6 +9,7 @@ import path from 'path'
  * @param {String} dirPath
  * @param {Array<{path: String, isDirectory: Boolean, size: Number, modifiedAt: Date}>} list
  * @param {{footerContent?: String}} [opts]
+ * @param {{favicon?: String}} [opts]
  * @returns {string}
  */
 export default async function generate(dirPath, list, opts, indexing = false) {
