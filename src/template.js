@@ -35,6 +35,7 @@ export default async function generate(dirPath, list, opts, indexing = false) {
   
   const indexOf = '/' + (dirPath || '').replace(/^\.+/, '')
   const footerContent = opts?.footerContent || ''
+  const favicon = opts?.favicon || ''
   let blocking = ''
   if (!indexing) {
     blocking = '<meta name="robots" content="nofollow,noarchive,noindex">'
@@ -48,6 +49,7 @@ export default async function generate(dirPath, list, opts, indexing = false) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="generator" content="github.com/coyoteclan/directory-listing"/>
   <meta name="description" content="Index of ${indexOf}"/>
+  ${favicon}
   <title>Index of ${indexOf}</title>
   <style>${styles}</style>
 </head>
