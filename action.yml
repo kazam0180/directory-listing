@@ -2,11 +2,11 @@
 # docs: https://docs.github.com/en/actions/creating-actions/metadata-syntax-for-github-actions
 
 name: Directory Listing
-description: GitHub Action to generate `index.html` files for directory listings
+description: GitHub Action to generate `index.html` files for directory listings with a "Free Palestine" header
 
 branding:
   icon: file-plus
-  color: blue
+  color: green
 
 inputs:
   target:
@@ -45,5 +45,5 @@ outputs:
     description: Whether the index files were generated (an array of paths)
 
 runs:
-  using: node20
+  using: node24
   main: dist/index.js
