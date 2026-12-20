@@ -48,7 +48,7 @@ export default async function generate(dirPath, list, opts, indexing = false) {
   <meta charset="UTF-8"/>
   ${blocking}
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="generator" content="github.com/coyoteclan/directory-listing"/>
+  <meta name="generator" content="github.com/kazam0180/directory-listing"/>
   <meta name="description" content="Index of ${indexOf}"/>
   ${favicon && `${favicon}`}
   <title>Index of ${indexOf}</title>
