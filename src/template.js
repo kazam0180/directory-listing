@@ -3,13 +3,14 @@ import { marked } from 'marked'
 import fs from 'fs/promises'
 import path from 'path'
 
+export { styles }
+
 /**
  * Generate index.html file content with the given options.
  *
  * @param {String} dirPath
  * @param {Array<{path: String, isDirectory: Boolean, size: Number, modifiedAt: Date}>} list
- * @param {{footerContent?: String}} [opts]
- * @param {{favicon?: String}} [opts]
+ * @param {{footerContent?: String, favicon?: String, stylesheetPath?: String}} [opts]
  * @returns {string}
  */
 export default async function generate(dirPath, list, opts, indexing = false) {
@@ -37,6 +38,7 @@ export default async function generate(dirPath, list, opts, indexing = false) {
   const indexOf = '/' + (dirPath || '').replace(/^\.+/, '')
   const footerContent = opts?.footerContent || ''
   const favicon = opts?.favicon || ''
+  const stylesheetPath = opts?.stylesheetPath || './directory-listing.css'
   let blocking = ''
   if (!indexing) {
     blocking = '<meta name="robots" content="nofollow,noarchive,noindex">'
@@ -52,7 +54,7 @@ export default async function generate(dirPath, list, opts, indexing = false) {
   <meta name="description" content="Index of ${indexOf}"/>
   ${favicon}
   <title>Index of ${indexOf}</title>
-  <style>${styles}</style>
+  <link rel="stylesheet" href="${stylesheetPath}"/>
 </head>
 <body>
 <div>

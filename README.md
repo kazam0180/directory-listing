@@ -9,8 +9,9 @@ It is particularly useful for repositories using [GitHub Pages](https://pages.gi
 hosting solutions.
 
 It works straightforward - you provide a path to a directory, and it generates an `index.html` file in each
-subdirectory it finds within it. Once generated, you can store all the files, including the `index.html` files,
-and deploy them to your hosting provider (e.g., GitHub Pages).
+subdirectory it finds within it, along with a shared `directory-listing.css` stylesheet at the target root. Once
+generated, you can store all the files, including the index files and stylesheet, and deploy them to your hosting
+provider (e.g., GitHub Pages).
 
 The motivation behind this action is to provide a simple way to generate directory listings with a modern look due to
 GitHub Pages' lack of support for directory listings. However, in some cases, you may need to host artifacts via

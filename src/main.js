@@ -1,8 +1,8 @@
 import { getBooleanInput, getInput, getMultilineInput, setFailed, info, setOutput } from '@actions/core'
 import { glob } from 'glob'
-import { join } from 'node:path'
+import { join, relative, sep } from 'node:path'
 import { existsSync, statSync, writeFileSync } from 'node:fs'
-import { default as generate } from './template.js'
+import generate, { styles } from './template.js'
 
 const input = {
   target: getInput('target'),
@@ -91,7 +91,13 @@ const input = {
         const path = join(dir, 'index.html')
 
         if (input.overwrite || !existsSync(path)) {
-          const html = await generate(dir, files, { footerContent: input.footer, favicon: input.favicon }, input.indexing)
+          const stylesheetPath = join(relative(dir, input.target), 'directory-listing.css').split(sep).join('/')
+          const html = await generate(
+            dir,
+            files,
+            { footerContent: input.footer, favicon: input.favicon, stylesheetPath },
+            input.indexing
+          )
           writeFileSync(path, html, { flush: true })
           generated.push(path)
         } else {
@@ -100,6 +106,10 @@ const input = {
       }
     })
   )
+
+  if (generated.length) {
+    writeFileSync(join(input.target, 'directory-listing.css'), styles, { flush: true })
+  }
 
   info(
     `Generated ${generated.length} index.html files: ${generated.join(', ')}${
